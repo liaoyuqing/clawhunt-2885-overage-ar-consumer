@@ -1,0 +1,6 @@
+[AC1] status=created amount_cents=56000 due=2026-12-10 plan_source=contract installments=1
+[AC2] status=duplicate same_installment=True installments=1
+[AC4] status=rejected code=OVERAGE_AMOUNT_MISMATCH alerts=1 installments_unchanged=1
+[AC3] status=created plan_source=ad_hoc installments=2 plans=2 alerts=1
+RESULT: selfcheck passed 4/4 checks on a throwaway SQLite database
+

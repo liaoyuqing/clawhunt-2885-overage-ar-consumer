@@ -150,8 +150,16 @@ python -m alembic upgrade head
 python -m pytest
 ```
 
-The suite has 20 cases covering the four acceptance criteria, the concurrency race, the JSON Schema,
-the CLI and the migration:
+The suite has 21 cases covering the four acceptance criteria, the concurrency race, the JSON Schema,
+the CLI and the migration.
+
+A deterministic offline self-check needs no pytest and no external database; it drives the four
+acceptance behaviours through the real `handle_event` entry point on a throwaway SQLite database and
+prints one line per check:
+
+```
+python scripts/selfcheck.py
+```
 
 ```
 python -m pytest -v
@@ -161,11 +169,12 @@ python -m pytest -v
 
 `docs/checks/` holds the raw output of the runs used in the delivery note:
 
-* `pytest.log` - 44 lines, ends with `20 passed, 1 warning` and `# exit code: 0`.
-* `ac-evidence.log` - 170 lines, one block per acceptance criterion with test name, line number and the
-  asserted expressions; last line `summary: cases=20 asserts=125 passed=20 failed=0`.
+* `pytest.log` - 42 lines, ends with `21 passed, 1 warning` and `# exit code: 0`.
+* `ac-evidence.log` - 173 lines, one block per acceptance criterion with test name, line number and the
+  asserted expressions; last line `summary: cases=21 asserts=127 passed=21 failed=0`.
 * `migration.log` - 56 lines of real `alembic upgrade head`, `current`, `check`, `downgrade base` and a
   second `upgrade head`, including the `sqlite_master` dump of the partial unique indexes.
+* `selfcheck-output.log` - 5 lines, the offline self-check result for AC1, AC2, AC3 and AC4.
 
 Regenerate them from the repository root:
 
@@ -173,6 +182,7 @@ Regenerate them from the repository root:
 python scripts/run_pytest_log.py
 python scripts/build_ac_evidence.py
 python scripts/run_migration_log.py
+python scripts/selfcheck.py
 ```
 
 ## 9. PostgreSQL notes
