@@ -59,6 +59,20 @@ def test_contract_pydantic_model_rejects_unknown_fields():
     assert [error['type'] for error in excinfo.value.errors()] == ['extra_forbidden']
 
 
+def test_contract_pydantic_model_rejects_float_cents():
+    payload = make_event()
+    payload['total_amount_cents'] = 56000.0
+    with pytest.raises(ValidationError) as excinfo:
+        OverageConfirmedEvent.model_validate(payload)
+    assert [error['type'] for error in excinfo.value.errors()] == ['int_type']
+
+    payload = make_event()
+    payload['items'][0]['amount_cents'] = 24000.0
+    with pytest.raises(ValidationError) as item_excinfo:
+        OverageConfirmedEvent.model_validate(payload)
+    assert item_excinfo.value.errors()[0]['loc'] == ('items', 0, 'amount_cents')
+
+
 def test_contract_endpoint_rejects_payload_without_items_and_writes_no_alert(client, session_factory):
     payload = make_event()
     del payload['items']

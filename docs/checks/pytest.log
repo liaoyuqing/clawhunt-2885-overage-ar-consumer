@@ -1,44 +1,42 @@
 # command: python -m pytest -v   (run from the repository root)
 # plain local paths are shown as REPO_ROOT / PYTHON_EXE
 ============================= test session starts =============================
-platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- PYTHON_PREFIX\Scripts\python.exe
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- LOCAL_PATH
 cachedir: .pytest_cache
-hypothesis profile 'default'
-metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': '/opt/jdk-17'}
-rootdir: .
+rootdir: LOCAL_PATH
 configfile: pyproject.toml
 testpaths: tests
-plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
-asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collecting ... collected 20 items
+plugins: anyio-4.16.0
+collecting ... collected 21 items
 
-tests/test_ac1_service_fee.py::test_ac1_three_items_create_one_service_fee_installment PASSED [  5%]
-tests/test_ac1_service_fee.py::test_ac1_item_details_carry_space_session_and_price PASSED [ 10%]
-tests/test_ac1_service_fee.py::test_ac1_due_date_follows_environment_configuration PASSED [ 15%]
-tests/test_ac2_concurrency.py::test_ac2_two_concurrent_deliveries_create_exactly_one_installment PASSED [ 20%]
-tests/test_ac2_idempotency.py::test_ac2_second_delivery_is_duplicate PASSED [ 25%]
-tests/test_ac2_idempotency.py::test_ac2_new_event_id_for_same_month_is_still_duplicate PASSED [ 30%]
-tests/test_ac2_idempotency.py::test_ac2_soft_deleted_installment_still_returns_duplicate PASSED [ 35%]
-tests/test_ac3_ad_hoc.py::test_ac3_org_without_contract_gets_ad_hoc_plan PASSED [ 40%]
-tests/test_ac3_ad_hoc.py::test_ac3_expired_contract_is_not_effective PASSED [ 45%]
-tests/test_ac3_ad_hoc.py::test_ac3_second_month_reuses_the_ad_hoc_pattern_with_its_own_plan PASSED [ 50%]
-tests/test_ac4_mismatch_alert.py::test_ac4_mismatch_is_rejected_with_one_alert PASSED [ 55%]
-tests/test_ac4_mismatch_alert.py::test_ac4_mismatch_alert_reaches_the_jsonl_sink PASSED [ 60%]
-tests/test_ac4_mismatch_alert.py::test_ac4_valid_redelivery_does_not_add_another_alert PASSED [ 65%]
-tests/test_contract.py::test_contract_schema_accepts_every_shipped_sample PASSED [ 70%]
-tests/test_contract.py::test_contract_schema_rejects_missing_required_field PASSED [ 75%]
-tests/test_contract.py::test_contract_schema_rejects_non_integer_and_negative_cents PASSED [ 80%]
-tests/test_contract.py::test_contract_pydantic_model_rejects_unknown_fields PASSED [ 85%]
+tests/test_ac1_service_fee.py::test_ac1_three_items_create_one_service_fee_installment PASSED [  4%]
+tests/test_ac1_service_fee.py::test_ac1_item_details_carry_space_session_and_price PASSED [  9%]
+tests/test_ac1_service_fee.py::test_ac1_due_date_follows_environment_configuration PASSED [ 14%]
+tests/test_ac2_concurrency.py::test_ac2_two_concurrent_deliveries_create_exactly_one_installment PASSED [ 19%]
+tests/test_ac2_idempotency.py::test_ac2_second_delivery_is_duplicate PASSED [ 23%]
+tests/test_ac2_idempotency.py::test_ac2_new_event_id_for_same_month_is_still_duplicate PASSED [ 28%]
+tests/test_ac2_idempotency.py::test_ac2_soft_deleted_installment_still_returns_duplicate PASSED [ 33%]
+tests/test_ac3_ad_hoc.py::test_ac3_org_without_contract_gets_ad_hoc_plan PASSED [ 38%]
+tests/test_ac3_ad_hoc.py::test_ac3_expired_contract_is_not_effective PASSED [ 42%]
+tests/test_ac3_ad_hoc.py::test_ac3_second_month_reuses_the_ad_hoc_pattern_with_its_own_plan PASSED [ 47%]
+tests/test_ac4_mismatch_alert.py::test_ac4_mismatch_is_rejected_with_one_alert PASSED [ 52%]
+tests/test_ac4_mismatch_alert.py::test_ac4_mismatch_alert_reaches_the_jsonl_sink PASSED [ 57%]
+tests/test_ac4_mismatch_alert.py::test_ac4_valid_redelivery_does_not_add_another_alert PASSED [ 61%]
+tests/test_contract.py::test_contract_schema_accepts_every_shipped_sample PASSED [ 66%]
+tests/test_contract.py::test_contract_schema_rejects_missing_required_field PASSED [ 71%]
+tests/test_contract.py::test_contract_schema_rejects_non_integer_and_negative_cents PASSED [ 76%]
+tests/test_contract.py::test_contract_pydantic_model_rejects_unknown_fields PASSED [ 80%]
+tests/test_contract.py::test_contract_pydantic_model_rejects_float_cents PASSED [ 85%]
 tests/test_contract.py::test_contract_endpoint_rejects_payload_without_items_and_writes_no_alert PASSED [ 90%]
 tests/test_contract.py::test_contract_cli_consume_reports_created_then_duplicate PASSED [ 95%]
 tests/test_migration.py::test_migration_upgrade_creates_business_tables_and_partial_unique_indexes PASSED [100%]
 
 ============================== warnings summary ===============================
-PYTHON_PREFIX\Lib\site-packages\starlette\testclient.py:40
-  PYTHON_PREFIX\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+.venv-review\Lib\site-packages\starlette\testclient.py:40
+  LOCAL_PATH DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 20 passed, 1 warning in 9.06s ========================
+-- Docs: httpLOCAL_PATH
+======================== 21 passed, 1 warning in 3.81s ========================
 
 # exit code: 0

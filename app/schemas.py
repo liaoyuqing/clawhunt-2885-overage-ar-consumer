@@ -5,7 +5,7 @@ import uuid
 from datetime import date
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictInt, model_validator
 
 EVENT_TYPE = 'booking.overage_confirmed'
 BILLING_MONTH_PATTERN = r'^[0-9]{4}-(0[1-9]|1[0-2])$'
@@ -22,9 +22,9 @@ class OverageItem(BaseModel):
     booking_id: str = Field(min_length=1, max_length=64)
     session_start: AwareDatetime
     session_end: AwareDatetime
-    billable_minutes: int = Field(ge=1, le=10080)
-    unit_price_cents: int = Field(ge=0)
-    amount_cents: int = Field(ge=0)
+    billable_minutes: StrictInt = Field(ge=1, le=10080)
+    unit_price_cents: StrictInt = Field(ge=0)
+    amount_cents: StrictInt = Field(ge=0)
 
     @model_validator(mode='after')
     def _session_must_end_after_start(self) -> OverageItem:
@@ -46,7 +46,7 @@ class OverageConfirmedEvent(BaseModel):
     site_id: uuid.UUID
     billing_month: str = Field(pattern=BILLING_MONTH_PATTERN)
     currency: Literal['CNY'] = 'CNY'
-    total_amount_cents: int = Field(ge=0)
+    total_amount_cents: StrictInt = Field(ge=0)
     items: list[OverageItem] = Field(min_length=1, max_length=200)
     confirmed_by: str = Field(min_length=1, max_length=64)
     source: str = Field(default='S2-SPACE', min_length=1, max_length=32)

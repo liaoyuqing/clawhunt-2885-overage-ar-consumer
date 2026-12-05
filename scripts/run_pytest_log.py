@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,8 @@ def scrub(text: str) -> str:
     for needle, label in replacements:
         if needle:
             text = text.replace(needle, label)
+    text = re.sub(r'[A-Za-z]:[\\/][^\s\'\"]*', 'LOCAL_PATH', text)
+    text = re.sub(r'/(?:home|Users)/[^\s\'\"]*', 'LOCAL_PATH', text)
     return text
 
 
