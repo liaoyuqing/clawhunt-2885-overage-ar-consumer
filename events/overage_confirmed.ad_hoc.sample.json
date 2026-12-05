@@ -1,0 +1,26 @@
+{
+  "event_id": "evt-20261201-0003",
+  "event_type": "booking.overage_confirmed",
+  "version": 1,
+  "occurred_at": "2026-12-01T02:15:00Z",
+  "org_id": "b7d2e4f6-1a3c-4d5e-8f90-2c4b6a8d0e03",
+  "site_id": "0b6f2c33-6d90-4d18-9a7e-2a5c8f1d4b02",
+  "billing_month": "2026-11",
+  "currency": "CNY",
+  "total_amount_cents": 24000,
+  "items": [
+    {
+      "space_id": "5a1e0c44-1f2b-4a51-8c7d-6e3b9a2f8c11",
+      "space_name": "云栖会议室 A",
+      "space_kind": "meeting_room",
+      "booking_id": "BK-20261107-0021",
+      "session_start": "2026-11-07T09:00:00Z",
+      "session_end": "2026-11-07T11:00:00Z",
+      "billable_minutes": 120,
+      "unit_price_cents": 12000,
+      "amount_cents": 24000
+    }
+  ],
+  "confirmed_by": "finance-bot",
+  "source": "S2-SPACE"
+}

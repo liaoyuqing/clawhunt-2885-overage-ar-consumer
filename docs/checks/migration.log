@@ -1,0 +1,56 @@
+# migration evidence for S4-FIN-017 (alembic, sqlite throwaway database)
+# database file: artifacts/migration_check/migration_check.db (deleted after the run)
+# all commands below are real CLI invocations; output is verbatim
+
+$ python -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261205_0001, overage service fee receivable: plans, installments, receipts, alerts, stubs
+exit=0
+
+$ python -m alembic current
+20261205_0001 (head)
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+exit=0
+
+[inspect] after upgrade head
+  tables: alembic_version, alert_logs, contract_refs, installments, overage_receipts, plans, space_refs
+  installments.uq_installments_service_fee_month: CREATE UNIQUE INDEX uq_installments_service_fee_month ON installments (org_id, billing_month) WHERE fee_type = 'service_fee' AND deleted_at IS NULL
+  plans.uq_plans_ad_hoc_month: CREATE UNIQUE INDEX uq_plans_ad_hoc_month ON plans (org_id, billing_month) WHERE source = 'ad_hoc' AND deleted_at IS NULL
+  plans.uq_plans_contract_month: CREATE UNIQUE INDEX uq_plans_contract_month ON plans (org_id, billing_month, contract_id) WHERE source = 'contract' AND deleted_at IS NULL
+
+$ python -m alembic check
+No new upgrade operations detected.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+exit=0
+
+$ python -m alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 20261205_0001 -> , overage service fee receivable: plans, installments, receipts, alerts, stubs
+exit=0
+
+[inspect] after downgrade base
+  tables: alembic_version
+
+$ python -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261205_0001, overage service fee receivable: plans, installments, receipts, alerts, stubs
+exit=0
+
+$ python -m alembic current
+20261205_0001 (head)
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+exit=0
+
+[inspect] after second upgrade head
+  tables: alembic_version, alert_logs, contract_refs, installments, overage_receipts, plans, space_refs
+  installments.uq_installments_service_fee_month: CREATE UNIQUE INDEX uq_installments_service_fee_month ON installments (org_id, billing_month) WHERE fee_type = 'service_fee' AND deleted_at IS NULL
+  plans.uq_plans_ad_hoc_month: CREATE UNIQUE INDEX uq_plans_ad_hoc_month ON plans (org_id, billing_month) WHERE source = 'ad_hoc' AND deleted_at IS NULL
+  plans.uq_plans_contract_month: CREATE UNIQUE INDEX uq_plans_contract_month ON plans (org_id, billing_month, contract_id) WHERE source = 'contract' AND deleted_at IS NULL
+
+# failures: 0

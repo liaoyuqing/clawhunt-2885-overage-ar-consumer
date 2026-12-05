@@ -1,0 +1,48 @@
+{
+  "event_id": "evt-20261201-0002",
+  "event_type": "booking.overage_confirmed",
+  "version": 1,
+  "occurred_at": "2026-12-01T02:15:00Z",
+  "org_id": "3c8a5d10-8a41-4b2e-9f5a-3d9d2f5b7a01",
+  "site_id": "0b6f2c33-6d90-4d18-9a7e-2a5c8f1d4b02",
+  "billing_month": "2026-11",
+  "currency": "CNY",
+  "total_amount_cents": 56000,
+  "items": [
+    {
+      "space_id": "5a1e0c44-1f2b-4a51-8c7d-6e3b9a2f8c11",
+      "space_name": "云栖会议室 A",
+      "space_kind": "meeting_room",
+      "booking_id": "BK-20261105-0001",
+      "session_start": "2026-11-05T01:00:00Z",
+      "session_end": "2026-11-05T03:00:00Z",
+      "billable_minutes": 120,
+      "unit_price_cents": 12000,
+      "amount_cents": 24000
+    },
+    {
+      "space_id": "7d2b4a90-3c58-4e61-b0a9-1f6d8c2e5a22",
+      "space_name": "青竹洽谈室 B",
+      "space_kind": "negotiation_room",
+      "booking_id": "BK-20261112-0007",
+      "session_start": "2026-11-12T06:30:00Z",
+      "session_end": "2026-11-12T08:00:00Z",
+      "billable_minutes": 90,
+      "unit_price_cents": 8000,
+      "amount_cents": 12000
+    },
+    {
+      "space_id": "9f4c6b21-5a73-4c08-8e2d-0b7a1d9f3c33",
+      "space_name": "静音录音间 1",
+      "space_kind": "recording_studio",
+      "booking_id": "BK-20261121-0013",
+      "session_start": "2026-11-21T02:00:00Z",
+      "session_end": "2026-11-21T03:00:00Z",
+      "billable_minutes": 60,
+      "unit_price_cents": 20000,
+      "amount_cents": 18000
+    }
+  ],
+  "confirmed_by": "finance-bot",
+  "source": "S2-SPACE"
+}

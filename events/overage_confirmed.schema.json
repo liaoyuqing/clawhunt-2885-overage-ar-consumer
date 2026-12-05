@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:clawhunt:2885:booking.overage_confirmed:1",
+  "title": "booking.overage_confirmed",
+  "description": "Monthly confirmed overage bill published by the space booking side; the receivable module only validates and books it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "version",
+    "occurred_at",
+    "org_id",
+    "site_id",
+    "billing_month",
+    "currency",
+    "total_amount_cents",
+    "items",
+    "confirmed_by"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "event_type": {
+      "const": "booking.overage_confirmed"
+    },
+    "version": {
+      "const": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "org_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "site_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "billing_month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+      "description": "Billing month in YYYY-MM form."
+    },
+    "currency": {
+      "enum": [
+        "CNY"
+      ]
+    },
+    "total_amount_cents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Billed total in integer cents; must equal the sum of items[].amount_cents."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "space_id",
+          "space_name",
+          "booking_id",
+          "session_start",
+          "session_end",
+          "billable_minutes",
+          "unit_price_cents",
+          "amount_cents"
+        ],
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "space_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "space_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 24
+          },
+          "booking_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "session_start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "session_end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "billable_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10080
+          },
+          "unit_price_cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "confirmed_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "default": "S2-SPACE"
+    }
+  }
+}
